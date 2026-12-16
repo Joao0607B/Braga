@@ -6,11 +6,12 @@
   <title>Project · Braga</title>
   <meta name="description" content="Project by João Pedro Braga da Silva.">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <!-- One template for every project: project.html?id=<id> (data in data/projects.js) -->
@@ -33,11 +34,10 @@
     <div class="project-cover" id="project-cover"></div>
 
     <article class="project container narrow" id="project">
-      <a class="back-link" id="back-link" href="index.html#projects">← Back to projects</a>
+      <a class="back-link mono" id="back-link" href="index.html#projects">← Back to projects</a>
 
       <header class="project-header">
         <h1 class="display" id="project-title">Loading…</h1>
-        <dl class="project-meta" id="project-meta"></dl>
         <ul class="tags" id="project-tags" aria-label="Tags"></ul>
       </header>
 
@@ -47,10 +47,15 @@
 
       <div class="prose" id="project-summary"></div>
 
+      <section class="results" id="results-section" aria-labelledby="results-heading" hidden>
+        <h2 id="results-heading" class="eyebrow"><span class="num">→</span>Results</h2>
+        <ul id="project-results"></ul>
+      </section>
+
       <div class="link-row" id="project-links" hidden></div>
 
       <section class="project-gallery" id="gallery-section" aria-labelledby="gallery-heading" hidden>
-        <h2 id="gallery-heading" class="eyebrow">Gallery</h2>
+        <h2 id="gallery-heading" class="eyebrow"><span class="num">fig.</span>Gallery</h2>
         <ul class="gallery" id="project-gallery"></ul>
       </section>
 
@@ -60,8 +65,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
+      <p class="mono">Built by hand in Belo Horizonte, MG · 19.87°S 43.96°W</p>
       <p>© <span data-year>2026</span> João Pedro Braga da Silva</p>
-      <p>Belo Horizonte, Brazil</p>
     </div>
   </footer>
 

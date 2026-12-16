@@ -3,13 +3,15 @@
 Personal portfolio of João Pedro Braga da Silva. Plain HTML, CSS and vanilla JS: no frameworks, no build step.
 
 ```
-index.html            home: cover → About → Projects → Publications
+index.html            home: GIF cover → About → Projects → Publications
 project.html          ONE template for every project page (project.html?id=<id>)
-style.css             all styles (light/dark follows the system, reduced-motion aware)
-script.js             renders cards, project pages, publications, navbar, scroll reveals, lightbox
+404.html              custom "no return signal" page (self-contained; GitHub Pages uses it automatically)
+style.css             all styles (light/dark, reduced-motion aware)
+script.js             renders cards, project pages, publications, lightbox
+favicon.svg           "JB" favicon
 data/projects.js      ← PROJECT DATA
 data/publications.js  ← PUBLICATION DATA
-assets/img/           web-optimized images
+assets/img/           web-optimized images (cover.gif = cover background)
 tools/add-image.sh    resize/compress a photo into assets/img/ (originals untouched)
 ```
 
@@ -31,10 +33,11 @@ tools/add-image.sh "FOTO_PROJETOS/IC-UAV/20250417_192031.jpg" verlab-uav-depth-c
 
 # profile photo for the About section — must be named "profile" (portrait 4:5 looks best)
 tools/add-image.sh "FOTO_PROJETOS/Embraer/20250618_170159.jpg" profile 900
-
-# optional dark background photo on the cover — must be named "cover"
-tools/add-image.sh "FOTO_PROJETOS/IC-UAV/20250417_192046.jpg" cover 2000
 ```
+
+## Cover
+
+The cover background is `assets/img/cover.gif` (currently the orbit GIF). To change it, replace that file (smaller loads faster).
 
 Missing images never break the page: the profile shows the initials "JB", the cover falls back to
 the gradient, and projects show a "Photo coming soon" placeholder.
@@ -58,9 +61,14 @@ the gradient, and projects show a "Photo coming soon" placeholder.
      gallery: [                               // optional, shown at the bottom, opens in a lightbox
        { src: "assets/img/esp32-pcb.jpg", alt: "Custom PCB with the ESP32 module" },
      ],
-     role: "Hardware & firmware",
-     period: "2026",
-     tags: ["ESP32", "PCB", "IoT"],
+     role: "Hardware & firmware",            // not shown on the page for now
+     period: "2026",                          // shown on the card
+     results: [                               // optional bullets, ideally with numbers
+       "6 months of continuous logging",
+       "< 40 mA average consumption",
+     ],
+     tags: ["Embedded", "IoT"],                 // topics (green)
+     skills: ["ESP32", "KiCad", "MQTT"],        // tools / skills (outlined)
      links: {                                 // optional; any key works, these get nice labels:
        github: "https://github.com/…",        // github, paper, video, website, demo, slides, pdf
        video: "https://youtube.com/…",
@@ -86,30 +94,38 @@ Add an entry to `window.PUBLICATIONS` in `data/publications.js` (newest first):
   venue: "IEEE Latin American Robotics Symposium (LARS)",
   year: 2026,
   status: "published",          // "published" | "accepted" | "under-review" | "in-preparation"
-  links: {
-    pdf: "assets/papers/my-paper.pdf",   // or an external URL
-    doi: "10.1109/LARS00000.2026.000000", // identifier or full URL
+  thumb: { src: "assets/img/pub-teaser.jpg", alt: "Teaser figure" },  // optional, 4:3
+  links: {                       // shown as [paper] [arxiv] [code] [video] …
+    paper: "assets/papers/my-paper.pdf",  // the title links here too
+    arxiv: "https://arxiv.org/abs/…",
     code: "https://github.com/…",
+    video: "https://youtube.com/…",
+    doi: "10.1109/LARS00000.2026.000000", // identifier or full URL
   },
 },
 ```
 
+Thumbnails: `tools/add-image.sh figure.png pub-teaser 600`.
 Your name is shown in **bold** when it matches one of the spellings in `window.MY_AUTHOR_NAMES`
 (at the top of the same file). Add every spelling you publish under. Buttons only appear for the links
 you fill in.
 
 ## Contact links
 
-In `index.html`, search for `TODO` and replace `YOUR-USERNAME` (GitHub), `YOUR-PROFILE` (LinkedIn)
-and `YOUR-EMAIL@example.com`.
+GitHub, LinkedIn and email are in the About section of `index.html` (`.contact-links`).
+
+## 404 page
+
+`404.html` is served by GitHub Pages for any missing URL. The local `python3 -m http.server` doesn't do
+that, so preview it at http://localhost:8000/404.html.
 
 ## Deploy on GitHub Pages
 
+The folder is already a git repository (branch `main`):
+
 ```bash
-git init
-git add .
+git add -A
 git commit -m "Portfolio"
-git branch -M main
 git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```

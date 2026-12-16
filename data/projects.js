@@ -6,155 +6,232 @@
  *  id       – unique, lowercase-with-hyphens (used in the URL). Don't change it after publishing.
  *  title    – project name
  *  short    – 1–2 sentences shown on the card
- *  summary  – list of paragraphs for the project page (problem → what I did → results)
- *  cover    – { src, alt } large image on the card and at the top of the page, or null
+ *  summary  – blocks shown on the project page, in order:
+ *               "text"                                → a paragraph
+ *               { carousel: [{ src, alt }, ...] }     → photo carousel (arrows + dots, swipe on phones)
+ *               { videos: [{ src, poster, caption }] } → videos side by side with captions (.mp4)
+ *  cover    – { src, alt, position? } image at the top of the page (shown whole), or null.
+ *             Also used on the card if there's no thumb; the card crops to 4:3 and
+ *             position (e.g. "75% 50%") picks what stays visible.
+ *  thumb    – optional { src, alt }: a 4:3 image made for the card (sharper than shrinking the cover).
+ *             e.g. 1200×900 px
  *  gallery  – optional list of { src, alt } shown at the bottom of the page (opens in a lightbox)
- *  role     – your role
- *  period   – e.g. "2025" or "2024 – 2025"
- *  tags     – short labels
+ *  role     – your role (not shown on the page for now)
+ *  period   – e.g. "2024 – 2025" (shown on the card)
+ *  results  – optional list of short bullets, ideally with numbers ("1st place of 12 teams")
+ *  tags     – short topic labels (green)
+ *  skills   – optional tools / skills used, e.g. ["ROS 2", "Gazebo"] (outlined, after the tags)
  *  links    – optional { github, paper, video, website, ... } → buttons on the project page
  *  draft    – true shows a "draft" notice on the project page. Delete it once the text is reviewed.
  *
  * Images: run tools/add-image.sh first, then use paths like "assets/img/my-photo.jpg".
  */
 window.PROJECTS = [
-  // TODO: review — all texts, period, role and tags
   {
     id: "avant-sae-drone",
-    title: "AVANT · SAE Brasil Drone Competition",
+    title: "AVANT · Eletroquad SAE Brasil 2025",
     short:
-      "Autonomous multirotor built by UFMG's AVANT team. I led systems integration, and the team won 1st place.",
+      "Autonomous multirotor built by UFMG's AVANT team. I led systems integration, and we won the competition's first edition.",
     summary: [
-      "TODO: review — The SAE Brasil Drone Competition challenges university teams to design and fly autonomous multirotors through mission tasks such as autonomous navigation, target detection and precision landing.",
-      "TODO: review — As technical lead for systems integration at AVANT, I was responsible for bringing the vehicle's subsystems together: power distribution and wiring, the flight controller, the companion computer and its sensors, and the communication links. I also coordinated bench and field tests to validate the integrated system before the competition.",
-      "TODO: review — The team took 1st place overall. Add specific results here: missions completed, scores, flight time, lessons learned.",
+      { carousel: [
+        { src: "assets/img/avant-sae-2.jpg", alt: "The AVANT drone on the grass at dusk" },
+        { src: "assets/img/avant-sae-3.jpg", alt: "Holding the 1st place award of Eletroquad SAE Brasil" },
+      ] },
+      "Eletroquad is SAE Brasil's national competition for autonomous drones. Its first edition took place in June 2025 at Univap, in São José dos Campos (SP), with 28 university teams from across Brazil. Inside a netted arena, each drone has to fly the missions on its own, with no pilot input, across three mission phases, shown below.",
+      { videos: [
+        // TODO: confirm the phase names (captions were guessed from what each video shows)
+        { src: "assets/img/AVANT_SAE/VIdeos/WhatsApp Video 2026-12-05 at 12.53.06.mp4", poster: "assets/img/avant-sae-video-1.jpg", caption: "Phase 1 · Autonomous flight over the arena" },
+        { src: "assets/img/AVANT_SAE/VIdeos/WhatsApp Video 2026-12-05 at 12.53.15(1).mp4", poster: "assets/img/avant-sae-video-2.jpg", caption: "Phase 2 · Target detection and landing" },
+        { src: "assets/img/AVANT_SAE/VIdeos/WhatsApp Video 2026-12-05 at 12.53.16.mp4", poster: "assets/img/avant-sae-video-3.jpg", caption: "Phase 3 · Navigation between poles" },
+      ] },
+      "AVANT UFMG took 1st place and became the first Eletroquad champion. As technical lead for systems integration, I was responsible for bringing the drone's subsystems together (power and wiring, flight controller, onboard computer and sensors) and for the bench and field tests before the competition.",
     ],
-    cover: null, // e.g. { src: "assets/img/avant-sae-flight.jpg", alt: "AVANT drone flying inside the competition safety net" }
+    cover: { src: "assets/img/avant-sae-cover.jpg", alt: "The AVANT drone next to the Eletroquad 1st place award and trophy" },
+    thumb: { src: "assets/img/avant-sae-card.jpg", alt: "The AVANT drone next to the Eletroquad 1st place award" },
     gallery: [],
-    role: "Systems Integration Lead", // TODO: review
-    period: "2025", // TODO: review
-    tags: ["UAV", "Autonomy", "Systems Integration", "Embedded"],
+    role: "Systems Integration Lead",
+    period: "2025",
+    results: [],
+    tags: ["UAV", "Autonomy", "Systems Integration"],
+    skills: ["ROS 2", "Docker", "Soldering", "Field Testing"], // TODO: confirm
     links: {
       // github: "https://github.com/...",
       // video: "https://youtube.com/...",
     },
-    draft: true,
   },
 
-  // TODO: review — all texts, period, role and tags
   {
     id: "avant-cbr",
-    title: "AVANT · Brazilian Robotics Competition (CBR)",
+    title: "AVANT · Brazilian Robotics Competition 2024",
     short:
-      "Built and integrated the team's competition quadrotor, from frame and power wiring to flight-controller setup.",
+      "My first competition: as a member of AVANT's integration team, I assembled, soldered and integrated the competition quadrotor.",
     summary: [
-      "TODO: review — The Brazilian Robotics Competition (CBR) is one of the country's largest robotics events. AVANT competed in the aerial robotics category, where drones must complete autonomous missions.",
-      "TODO: review — I worked on assembling and integrating the competition quadrotor: frame, motors and ESCs, power distribution, the flight controller and the onboard computer. I also set up and tuned the vehicle for the team's test flights.",
-      "TODO: review — Describe the outcome: placement, what worked, what you improved for the next competition.",
+      { carousel: [
+        { src: "assets/img/avant-cbr-2.jpg", alt: "Robots competing in the arena at CBR 2024" },
+        { src: "assets/img/avant-cbr-3.jpg", alt: "At the Robótica 2024 event in Goiânia" },
+      ] },
+      "The Brazilian Robotics Competition (CBR) is one of the largest robotics events in Latin America. The 2024 edition took place from November 11 to 17 at the Centro de Convenções de Goiânia (GO), bringing together university and school teams from across the country, and AVANT UFMG competed with an autonomous quadrotor.",
+      "This was my first competition. I was a member of the team's integration area, responsible for integrating the drone's components: soldering, assembly and wiring of the frame, motors and ESCs, power distribution, flight controller and onboard computer, getting the vehicle ready for the test flights and the competition.",
     ],
-    cover: null,
+    cover: { src: "assets/img/avant-cbr-cover.jpg", alt: "AVANT's competition quadrotor on the team's bench at CBR 2024" },
+    thumb: { src: "assets/img/avant-cbr-card.jpg", alt: "AVANT's competition quadrotor" },
     gallery: [],
-    role: "Systems Integration", // TODO: review
-    period: "2024", // TODO: review — folder says CBR-2025, photos say 2024
-    tags: ["UAV", "Power Electronics", "Flight Controller"],
+    role: "Integration team member",
+    period: "2024",
+    results: [],
+    tags: ["UAV", "Integration"],
+    skills: ["Soldering", "Assembly", "Flight Controller", "Python", "Gazebo", "Docker"], // TODO: confirm
     links: {},
-    draft: true,
   },
 
-  // TODO: review — all texts, period, role and tags
   {
-    id: "verlab-uav",
-    title: "VERLAB · Autonomous UAV Research Platform",
+    id: "uav-inspection-simulation",
+    title: "UAV · Aircraft Inspection in Simulation",
     short:
-      "Research quadrotor with a depth camera, Cube autopilot and onboard computer for 3D perception and autonomous navigation.",
+      "My undergraduate research: a methodology for drones to inspect aircraft surfaces, developed and tested in simulation.",
     summary: [
-      "TODO: review — Running perception research on aerial robots needs a reliable platform that carries sensors and enough onboard compute while staying light and safe to fly.",
-      "TODO: review — At VERLAB I built a quadrotor research platform: carbon-fiber frame, power distribution, Cube autopilot, a depth camera and an onboard computer, integrated with ROS 2. I handled the wiring, mounting, software setup and test flights.",
-      "TODO: review — Results: what the platform enables (e.g. mapping, obstacle avoidance experiments), datasets collected, papers it supports.",
+      { carousel: [
+        { src: "assets/img/uav-sim-2.png", alt: "Candidate camera viewpoints and paths covering a large airliner in simulation" },
+        { src: "assets/img/uav-sim-3.png", alt: "Simulated camera views of the aircraft surface, frontal and nadir" },
+      ] },
+      "This is my undergraduate research project. Its goal is to develop a methodology for inspecting aircraft surfaces with drones: the UAV should cover the whole fuselage, wings, engines and tail, collecting close-up images of the surface in a safe and repeatable way.",
+      "Everything is developed and tested in simulation first. The method generates camera viewpoints around the aircraft, plans a flight path that visits them and records the images the drone's camera would capture, frontal and from above, so coverage and image quality can be evaluated before any real flight.",
+      { figure: { src: "assets/img/UAV-Simulação/inspecao_voo.gif", alt: "Simulated drone flying an inspection path around an aircraft", caption: "Simulated inspection flight around the aircraft" } },
     ],
-    cover: null,
+    cover: { src: "assets/img/uav-sim-cover.png", alt: "Planned inspection path around a business jet inside a hangar, in simulation" },
+    thumb: { src: "assets/img/uav-sim-card.png", alt: "Planned inspection path around a business jet in simulation" },
     gallery: [],
     role: "Undergraduate Researcher",
     period: "2025", // TODO: review
-    tags: ["ROS 2", "Depth Camera", "3D Perception", "PX4 / ArduPilot"],
+    results: [],
+    tags: ["UAV", "Aircraft Inspection", "Path Planning"],
+    skills: ["ROS 2", "Gazebo", "Python", "Docker"], // TODO: confirm
     links: {},
-    draft: true,
   },
 
-  // TODO: review — all texts, period, role and tags
   {
-    id: "autonomous-vehicle",
-    title: "Autonomous Vehicle Sensor Platform",
+    id: "uav-build-ctm",
+    title: "UAV · Drone Build for the CTM Lab",
     short:
-      "Roof-mounted LiDAR and sensor rig on a test car, plus a mobile ground robot, for autonomous-driving perception research.",
+      "Built and flight-tested a research quadrotor for UFMG's CTM lab, a base for future aircraft inspection and other projects.",
     summary: [
-      "TODO: review — Autonomous-driving research depends on well-calibrated, synchronized sensor data collected in real traffic conditions.",
-      "TODO: review — I helped instrument a test vehicle with a roof-mounted LiDAR and supporting sensors, set up power and data acquisition inside the car, and worked with a mobile ground robot used for related experiments.",
-      "TODO: review — Results: datasets recorded, algorithms tested, what you learned.",
+      { carousel: [
+        { src: "assets/img/uav-build-2.jpg", alt: "The assembled quadrotor with its depth camera and onboard computer" },
+        { src: "assets/img/uav-build-3.jpg", alt: "Cube autopilot and wiring on top of the frame" },
+      ] },
+      "This project prepared a drone for the CTM laboratory at UFMG. The goal was a reliable platform for future work, such as inspecting aircraft, and for the lab's other projects that need a flying vehicle carrying sensors and onboard computing.",
+      "I assembled and integrated the quadrotor: carbon-fiber frame, motors and ESCs, power distribution, Cube autopilot, depth camera and onboard computer, including the soldering and wiring, the setup and the flight tests. One of the test flights is below.",
+      { videos: [
+        { src: "assets/img/uav-build-flight.mp4", poster: "assets/img/uav-build-flight.jpg", caption: "Flight test" },
+      ] },
     ],
-    cover: null,
+    cover: { src: "assets/img/uav-build-cover.jpg", alt: "Carbon-fiber frame with the power distribution board and ESC wiring" },
+    thumb: { src: "assets/img/uav-build-card.jpg", alt: "Carbon-fiber frame with the power distribution board" },
     gallery: [],
-    role: "Undergraduate Researcher", // TODO: review
+    role: "Drone assembly and integration",
+    period: "2025",
+    results: [],
+    tags: ["UAV", "Integration", "Flight Tests"],
+    skills: ["Cube Autopilot", "Depth Camera", "Soldering"], // TODO: confirm
+    links: {},
+  },
+
+  {
+    id: "val-spin-2025",
+    title: "VAL · Autonomous Car (Spin 2025)",
+    short:
+      "VAL's autonomous driving stack deployed on a real car, a Chevrolet Spin 2025. I integrated and adapted the sensors.",
+    summary: [
+      { carousel: [
+        { src: "assets/img/val-spin-2.jpg", alt: "The Spin 2025 with the sensor rig on the roof, at night" },
+        { src: "assets/img/val-spin-3.jpg", alt: "Onboard screen showing the LiDAR point cloud and camera images" },
+        { src: "assets/img/val-spin-4.jpg", alt: "Adjusting the roof-mounted LiDAR and cameras" },
+      ] },
+      "The goal of this VAL project was to develop a software stack for autonomous cars. After being tested on a Jackal robot, the stack was deployed on a real car, a Chevrolet Spin 2025, with a LiDAR and cameras mounted on the roof.",
+      "I collaborated by integrating and adapting the sensors on the car, from 3D printing the mounting parts to wiring and integrating the sensors themselves.",
+    ],
+    cover: { src: "assets/img/val-cover.jpg", alt: "LiDAR and cameras mounted on the roof of the Spin 2025, at night" },
+    thumb: { src: "assets/img/val-card.jpg", alt: "The Spin 2025 with the sensor rig on the roof" },
+    gallery: [],
+    role: "Sensor integration",
     period: "2025", // TODO: review
-    tags: ["LiDAR", "ROS 2", "Sensor Fusion", "Mobile Robots"],
+    results: [],
+    tags: ["Autonomous Driving", "Sensor Integration"],
+    skills: ["ROS 2", "LiDAR", "Cameras", "3D Printing"], // TODO: confirm
     links: {},
-    draft: true,
   },
 
-  // TODO: review — all texts, period, role and tags (no photo folder yet)
   {
-    id: "lidar-camera-scanner",
-    title: "Handheld LiDAR–Camera 3D Scanner",
+    id: "val-jackal",
+    title: "VAL · Autonomous Stack on the Jackal",
     short:
-      "Portable scanner that combines a LiDAR and a camera to build colored 3D reconstructions of environments.",
+      "The first platform for VAL's autonomous driving stack: a Clearpath Jackal robot. I integrated and adapted its sensors.",
     summary: [
-      "TODO: review — Producing colored 3D models of real environments usually requires expensive, bulky equipment.",
-      "TODO: review — I worked on a handheld device that pairs a LiDAR with a camera: hardware integration, sensor synchronization, extrinsic calibration and the processing pipeline that fuses both into colored point clouds.",
-      "TODO: review — Results: accuracy, example scans, publications.",
+      "Before going to a real car, VAL's autonomous driving stack was first tested on a Clearpath Jackal, a small ground robot, in indoor and outdoor runs.",
+      { videos: [
+        { src: "assets/img/VAL/WhatsApp Video 2026-12-15 at 23.17.34(1).mp4", poster: "assets/img/val-video-1.jpg", ratio: 478 / 850, caption: "Indoor test" },
+        { src: "assets/img/VAL/WhatsApp Video 2026-12-15 at 23.17.34.mp4", poster: "assets/img/val-video-2.jpg", ratio: 848 / 478, caption: "Outdoor test" },
+      ] },
+      "I collaborated by integrating and adapting the sensors on the robot, from 3D printing the mounting parts to wiring and integrating the LiDARs and cameras.",
     ],
-    cover: null,
+    cover: { src: "assets/img/val-jackal.jpg", alt: "The Jackal robot with LiDARs and cameras" },
+    thumb: { src: "assets/img/val-jackal-card.jpg", alt: "The Jackal robot with LiDARs and cameras" },
     gallery: [],
-    role: "Undergraduate Researcher", // TODO: review
-    period: "", // TODO: fill in
-    tags: ["LiDAR", "Camera Calibration", "3D Mapping", "Embedded"],
+    role: "Sensor integration",
+    period: "2025", // TODO: review
+    results: [],
+    tags: ["Mobile Robots", "Sensor Integration"],
+    skills: ["ROS 2", "Clearpath Jackal", "LiDAR", "3D Printing"], // TODO: confirm
     links: {},
-    draft: true,
   },
 
-  // TODO: review — is this a project? Keep or delete this block.
   {
     id: "embraer-visit",
     title: "Embraer · Technical Visit",
-    short: "Visit to Embraer's facilities to see aircraft engineering and manufacturing up close.",
+    short:
+      "Visit to Embraer in São José dos Campos with the Flight Simulation Lab at CTM-UFMG, where I helped present the lab's work.",
     summary: [
-      "TODO: review — Explain the context of the visit (e.g. part of the SAE competition award) and what you saw and learned.",
+      { carousel: [
+        { src: "assets/img/embraer-2.jpg", alt: "Our group in front of the mural of Embraer's founder Ozires Silva and the Bandeirante aircraft" },
+      ] },
+      "Embraer is one of Brazil's greatest engineering success stories. Founded in 1969 in São José dos Campos (SP), it has grown into one of the world's largest manufacturers of commercial jets, and it also builds executive jets and defense aircraft such as the E-Jets, the Phenom and Praetor families and the KC-390 Millennium.",
+      "In June 2025 I visited Embraer together with the Flight Simulation Laboratory, located at CTM-UFMG. I went to help present the lab and its work, and the visit was a chance to see aircraft engineering and manufacturing up close and to talk with the people who make it happen.",
     ],
-    cover: null,
+    cover: { src: "assets/img/embraer-cover.jpg", alt: "Embraer hangar in São José dos Campos" },
+    thumb: { src: "assets/img/embraer-card.jpg", alt: "Embraer hangar in São José dos Campos" },
     gallery: [],
-    role: "Participant", // TODO: review
-    period: "2025", // TODO: review
-    tags: ["Aerospace", "Industry"],
+    role: "Helped present the Flight Simulation Lab",
+    period: "2025",
+    results: [],
+    tags: ["Aerospace", "Industry", "Flight Simulation"],
     links: {},
-    draft: true,
   },
 
-  // TODO: review — all texts, period, role and tags
   {
-    id: "furnas-summer-job",
-    title: "Summer Job · Furnas Hydroelectric Plant",
+    id: "axia-summer-job",
+    title: "Summer Job · AXIA Energia",
     short:
-      "Summer program at Eletrobras Furnas covering hydroelectric generation, control rooms, HV substations and transmission.",
+      "Summer internship at AXIA Energia (formerly Eletrobras), awarded for AVANT's national title. I was technical lead of the transmission tower inspection challenge.",
     summary: [
-      "TODO: review — Large hydroelectric plants combine civil, mechanical and electrical engineering at a scale that's hard to see in a classroom.",
-      "TODO: review — During the summer program at Eletrobras Furnas I worked with/visited the generation control room, the high-voltage substation and test yard, and transmission infrastructure. Describe your actual tasks here.",
-      "TODO: review — What you delivered and learned.",
+      { carousel: [
+        { src: "assets/img/summerjob-dock.mp4", poster: "assets/img/summerjob-dock-poster.jpg", alt: "Drone taking off from the DJI Dock" },
+        { src: "assets/img/summerjob-dock3.jpg", alt: "The DJI Dock 3 installed on site" },
+      ] },
+      "This summer job was the award for AVANT's national title at Eletroquad SAE Brasil 2025: a summer internship at AXIA Energia, formerly Eletrobras, one of the largest power generation and transmission companies in Latin America, with hydroelectric plants, substations and thousands of kilometers of transmission lines across Brazil.",
+      "The internship had two challenges: automating drone inspections of substations and of transmission tower structures. We used a DJI Dock 3 with a Matrice 4T drone and a Matrice 4E drone, and developed software that generates automatic routes, so the operator only has to launch and follow the mission. I was the technical lead of the transmission tower inspection challenge.",
+      { images: [
+        { src: "assets/img/summerjob-substation.jpg", alt: "High-voltage substation", caption: "Challenge 1 · Substation inspection", ratio: 900 / 1600 },
+        { src: "assets/img/summerjob-tower.jpg", alt: "Transmission tower", caption: "Challenge 2 · Transmission tower inspection", ratio: 1200 / 1600 },
+      ] },
     ],
-    cover: null,
+    cover: { src: "assets/img/summerjob-cover.jpg", alt: "Hydroelectric plant with its penstocks, river and substation" },
+    thumb: { src: "assets/img/summerjob-card.jpg", alt: "Hydroelectric plant with its penstocks and substation" },
     gallery: [],
-    role: "Summer Intern", // TODO: review
-    period: "2026", // TODO: review
-    tags: ["Power Systems", "High Voltage", "Industry"],
+    role: "Summer intern · Technical lead, tower inspection",
+    period: "2026",
+    results: [],
+    tags: ["Drones", "Power Systems", "Inspection"],
+    skills: ["DJI Dock 3", "DJI Matrice 4T / 4E", "Route Planning", "Docker", "Technical Leadership"], // TODO: confirm
     links: {},
-    draft: true,
   },
 ];

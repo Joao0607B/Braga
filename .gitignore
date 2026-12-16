@@ -1,2 +1,19 @@
 FOTO_PROJETOS/
 .DS_Store
+
+# Original photos/videos: the site uses the web-sized copies in assets/img/ (kept locally, not published)
+assets/img/AVANT_CBR/
+assets/img/AVANT_SAE/*.jpeg
+assets/img/Embraer/
+assets/img/SummerJob/
+assets/img/UAV/
+assets/img/UAV-Simulação/*.png
+assets/img/VAL-Spin2025/
+assets/img/VAL/Capa.png
+assets/img/_profile.jpeg
+assets/img/paper.jpeg
+/inspecao_voo.gif
+/portfolio_orbita.gif
+/portfolio_orbita.mp4
+/portfolio_seguindo.gif
+/portfolio_seguindo.mp4
