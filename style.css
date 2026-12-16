@@ -198,11 +198,6 @@ h1, h2, h3 { margin: 0; }
   font-family: var(--font-display); font-weight: 800; font-size: 5rem; letter-spacing: -0.04em;
   color: var(--accent);
 }
-.photo-label {
-  position: absolute; left: 10px; bottom: 10px; z-index: 2;
-  font-size: 0.68rem; padding: 2px 8px; border-radius: 3px;
-  background: rgba(7, 9, 8, 0.7); color: #dfe8e2;
-}
 /* corner registration marks */
 .about-photo::before, .about-photo::after {
   content: ""; position: absolute; z-index: 2; width: 14px; height: 14px;
