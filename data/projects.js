@@ -44,7 +44,7 @@ window.PROJECTS = [
         { src: "assets/img/AVANT_SAE/VIdeos/WhatsApp Video 2026-12-05 at 12.53.15(1).mp4", poster: "assets/img/avant-sae-video-2.jpg", caption: "Phase 2 · Target detection and landing" },
         { src: "assets/img/AVANT_SAE/VIdeos/WhatsApp Video 2026-12-05 at 12.53.16.mp4", poster: "assets/img/avant-sae-video-3.jpg", caption: "Phase 3 · Navigation between poles" },
       ] },
-      "AVANT UFMG took 1st place and became the first Eletroquad champion. As technical lead for systems integration, I was responsible for bringing the drone's subsystems together (power and wiring, flight controller, onboard computer and sensors) and for the bench and field tests before the competition.",
+      "AVANT UFMG took 1st place and became the first Eletroquad champion. As technical lead for systems integration, I was responsible for bringing the drone's subsystems together (power and wiring, flight controller, onboard computer and sensors) and for the bench and field tests before the competition. I also developed the simulation used to test the drone in a controlled computational environment before flying it, and led the team's migration from ROS 1 to ROS 2.",
     ],
     cover: { src: "assets/img/avant-sae-cover.jpg", alt: "The AVANT drone next to the Eletroquad 1st place award and trophy" },
     thumb: { src: "assets/img/avant-sae-card.jpg", alt: "The AVANT drone next to the Eletroquad 1st place award" },
@@ -53,7 +53,7 @@ window.PROJECTS = [
     period: "2025",
     results: [],
     tags: ["UAV", "Autonomy", "Systems Integration"],
-    skills: ["ROS 2", "Docker", "Soldering", "Field Testing"], // TODO: confirm
+    skills: ["ROS 2", "Gazebo", "Docker", "Soldering", "Field Testing"], // TODO: confirm
     links: {
       // github: "https://github.com/...",
       // video: "https://youtube.com/...",
@@ -88,14 +88,14 @@ window.PROJECTS = [
     id: "uav-inspection-simulation",
     title: "UAV · Aircraft Inspection in Simulation",
     short:
-      "My undergraduate research: a methodology for drones to inspect aircraft surfaces, developed and tested in simulation.",
+      "My undergraduate research: a simulation study of a methodology for drones to inspect aircraft surfaces.",
     summary: [
       { carousel: [
         { src: "assets/img/uav-sim-2.png", alt: "Candidate camera viewpoints and paths covering a large airliner in simulation" },
         { src: "assets/img/uav-sim-3.png", alt: "Simulated camera views of the aircraft surface, frontal and nadir" },
       ] },
       "This is my undergraduate research project. Its goal is to develop a methodology for inspecting aircraft surfaces with drones: the UAV should cover the whole fuselage, wings, engines and tail, collecting close-up images of the surface in a safe and repeatable way.",
-      "Everything is developed and tested in simulation first. The method generates camera viewpoints around the aircraft, plans a flight path that visits them and records the images the drone's camera would capture, frontal and from above, so coverage and image quality can be evaluated before any real flight.",
+      "This stage of the project is a simulation study only. The method generates camera viewpoints around the aircraft, plans a flight path that visits them and records the images the drone's camera would capture, frontal and from above, so coverage and image quality can be evaluated. The next step, in future work, is to test the methodology on a real aircraft.",
       { figure: { src: "assets/img/UAV-Simulação/inspecao_voo.gif", alt: "Simulated drone flying an inspection path around an aircraft", caption: "Simulated inspection flight around the aircraft" } },
     ],
     cover: { src: "assets/img/uav-sim-cover.png", alt: "Planned inspection path around a business jet inside a hangar, in simulation" },
@@ -172,7 +172,7 @@ window.PROJECTS = [
         { src: "assets/img/VAL/WhatsApp Video 2026-12-15 at 23.17.34(1).mp4", poster: "assets/img/val-video-1.jpg", ratio: 478 / 850, caption: "Indoor test" },
         { src: "assets/img/VAL/WhatsApp Video 2026-12-15 at 23.17.34.mp4", poster: "assets/img/val-video-2.jpg", ratio: 848 / 478, caption: "Outdoor test" },
       ] },
-      "I collaborated by integrating and adapting the sensors on the robot, from 3D printing the mounting parts to wiring and integrating the LiDARs and cameras.",
+      "I collaborated by integrating and adapting the sensors on the robot, from 3D printing the mounting parts to wiring and integrating the LiDARs and cameras. I also helped with the robot's communication and networking setup.",
     ],
     cover: { src: "assets/img/val-jackal.jpg", alt: "The Jackal robot with LiDARs and cameras" },
     thumb: { src: "assets/img/val-jackal-card.jpg", alt: "The Jackal robot with LiDARs and cameras" },
@@ -181,7 +181,7 @@ window.PROJECTS = [
     period: "2025", // TODO: review
     results: [],
     tags: ["Mobile Robots", "Sensor Integration"],
-    skills: ["ROS 2", "Clearpath Jackal", "LiDAR", "3D Printing"], // TODO: confirm
+    skills: ["ROS 2", "Clearpath Jackal", "LiDAR", "3D Printing", "Networking"], // TODO: confirm
     links: {},
   },
 
